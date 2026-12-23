@@ -101,6 +101,63 @@ The library builds with `-Wall -Wextra -Wpedantic -Wshadow
 -Wstrict-prototypes -Wmissing-prototypes -Wpointer-arith -Wwrite-strings
 -Wformat=2 -Wredundant-decls -Wvla` and no warnings.
 
+## Install
+
+MicaDB is built from source, so a C11 compiler and `make` are required.
+
+**Linux, macOS and the BSDs**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+MicaDB is a POSIX library - it uses pthreads, `pread`/`pwrite`, `flock` and
+`/dev/urandom` - so there is no native Windows build.  The Windows installer
+builds and installs it inside WSL, which is where you compile and run the
+programs that use it.
+
+```powershell
+irm https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/install.ps1 | iex
+```
+
+Uninstall with the matching command:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/uninstall.sh | sh
+```
+
+```powershell
+irm https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/uninstall.ps1 | iex
+```
+
+Both installers accept options; download the script first to pass them:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/install.sh -o install.sh
+sh install.sh --prefix "$HOME/.local" --ref master
+```
+
+```powershell
+irm https://raw.githubusercontent.com/smegasberla/mica-db/master/scripts/install.ps1 -OutFile install.ps1
+.\install.ps1 -Prefix '$HOME/.local' -Distro Ubuntu
+```
+
+| option | POSIX | PowerShell | meaning |
+|---|---|---|---|
+| prefix | `--prefix DIR` / `PREFIX` | `-Prefix` | install into `DIR` (default `/usr/local`, or `$HOME/.local` when that is not writable) |
+| ref | `--ref REF` / `MICA_REF` | `-Ref` | branch or tag to download (default `master`) |
+| source | `--source DIR` / `MICA_SRC` | - | install from an existing checkout instead of downloading |
+| distro | - | `-Distro` | which WSL distribution to install into |
+| keep | `--keep` / `MICA_KEEP_SRC=1` | `-Keep` | keep the downloaded sources |
+
+The installer builds the sources it finds (or downloads `master`), installs
+`libmica.a`, `libmica.so` (`.dylib` on macOS), `mica.h` and the `mica` tool
+into the prefix, and verifies the result by running `mica version`.  From a
+checkout the same thing is `make && sudo make install`, and `sudo make
+uninstall` removes it again.
+
 ## Command line tool
 
 ```
@@ -205,6 +262,7 @@ src/diagnostics/          integrity checker
 src/backup/               backup and restore
 src/cli/                  the mica tool
 tests/                    62 tests, including crash and I/O fault injection
+scripts/                  install.sh, uninstall.sh, install.ps1, uninstall.ps1
 benchmarks/               mica_bench
 examples/                 a 15 step guided tour
 docs/                     format, architecture, API, limitations

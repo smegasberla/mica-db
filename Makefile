@@ -11,6 +11,7 @@
 #   make example         build and run the example application
 #   make check-both      build and test with gcc and clang
 #   make install         install into $(PREFIX) (default /usr/local)
+#   make uninstall       remove what `make install` installed
 #   make clean
 #
 # Nothing outside the C standard library and POSIX is required.
@@ -160,6 +161,12 @@ check-both:
 	    echo "=== $$cc not installed, skipping ==="; \
 	  fi; \
 	done
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/lib/libmica.a \
+	      $(DESTDIR)$(PREFIX)/lib/libmica.$(SHARED_EXT) \
+	      $(DESTDIR)$(PREFIX)/include/mica.h \
+	      $(DESTDIR)$(PREFIX)/bin/mica
 
 install: static shared
 	install -d $(DESTDIR)$(PREFIX)/lib $(DESTDIR)$(PREFIX)/include $(DESTDIR)$(PREFIX)/bin
