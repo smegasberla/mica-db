@@ -1,0 +1,22 @@
+# build output
+build/
+
+# database files and other runtime artefacts
+*.mica
+*.mica-wal
+*.mica-tmp
+*.bak
+example.jsonl
+example-restored.mica
+
+# objects and libraries (only ever produced inside build/)
+*.o
+*.a
+*.so
+*.dylib
+
+# editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+*~
